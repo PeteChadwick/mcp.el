@@ -1017,9 +1017,9 @@ the response to extract and return text content."
                                (mcp--parse-tool-call-result res)
                              (error "Error: call %s tool error" tool-name))
                          (error "Error: %s server not connect" name))))
-         :name tool-name
+         :name (format "%s:%s" name tool-name)
          :async asyncp
-         :description description
+         :description (format "[Server: %s] %s" name description)
          :args
          (mcp--parse-tool-args properties (or required '())))))))
 
